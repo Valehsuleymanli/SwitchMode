@@ -16,6 +16,7 @@
     <img src="https://img.shields.io/badge/Tauri-v2-FFC131?style=for-the-badge&logo=tauri&logoColor=black" alt="Tauri v2" />
     <img src="https://img.shields.io/badge/Rust-2021-DEA584?style=for-the-badge&logo=rust&logoColor=black" alt="Rust" />
     <img src="https://img.shields.io/badge/React-TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React + TypeScript" />
+    <img src="https://img.shields.io/badge/Built%20with-Vibe%20Coding-8B5CF6?style=for-the-badge&logo=sparkles&logoColor=white" alt="Built with Vibe Coding" />
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="MIT License" />
     </a>
@@ -144,3 +145,9 @@ Contributions, bug reports, and feature ideas are welcome! See [CONTRIBUTING.md]
 ## 📄 License
 
 Licensed under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+  <sub>✨ Crafted with <strong>Vibe Coding</strong> — fast iteration, clean Rust + React architecture, and zero bloat.</sub>
+</div>
