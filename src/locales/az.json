@@ -1,0 +1,100 @@
+{
+  "app": {
+    "title": "SwitchMode",
+    "subtitle": "Mühit Keçiricisi",
+    "newProfile": "Yeni profil",
+    "active": "Aktiv",
+    "activate": "Profili Aktiv Et",
+    "activating": "Aktiv edilir...",
+    "saved": "Yadda saxlanıldı",
+    "deleteProfile": "Profili sil",
+    "confirmDelete": "Bu profili silmək istədiyinizə əminsiniz?",
+    "defaultNewProfileName": "Yeni Rejim",
+    "darkTheme": "Qaranlıq tema",
+    "lightTheme": "Açıq tema",
+    "trayHint": "Bağlandıqda System Tray-ə yığılır",
+    "quickActivate": "1 kliklə aktiv et",
+    "emptyTitle": "Hələ heç bir profil yoxdur",
+    "emptySubtitle": "Öz iş, oyun və ya dərs mühitinizi yaratmaq üçün aşağıdakı düyməyə klikləyin.",
+    "createFirstProfile": "İlk profili yarat"
+  },
+  "tabs": {
+    "launch": "Proqramları aç",
+    "close": "Proqramları bağla",
+    "urls": "Linklər",
+    "audioDnd": "Səs və Bildirişlər",
+    "shortcut": "Qısayol"
+  },
+  "launch": {
+    "title": "Başladılacaq proqramlar",
+    "subtitle": "Profil aktivləşəndə siyahıdakı proqramlar paralel olaraq açılacaq.",
+    "pickFile": ".exe seç",
+    "pickRunning": "Açıq proqramlardan seç",
+    "empty": "Hələ heç bir proqram əlavə edilməyib.",
+    "skipIfRunning": "Artıq açıqdırsa yenidən açma",
+    "remove": "Sil"
+  },
+  "close": {
+    "title": "Bağlanacaq proqramlar",
+    "subtitle": "Əvvəlcə yumşaq bağlama (WM_CLOSE) göndərilir. Kritik Windows prosesləri sərt qoruma altındadır.",
+    "placeholder": "Proses adı (məs: discord.exe, steam.exe)",
+    "add": "Əlavə et",
+    "pickRunning": "Açıq proqramlardan seç",
+    "empty": "Bağlanacaq proqram yoxdur.",
+    "forceClose": "Cavab verməsə məcburi bağla",
+    "safelistNotice": "Qorunan sistem prosesləri (explorer.exe, svchost.exe, dwm.exe və s.) heç vaxt bağlanmır."
+  },
+  "urls": {
+    "title": "Brauzer linkləri",
+    "subtitle": "Profil aktiv olanda bu linklər əsas brauzerdə yeni tablarda açılacaq.",
+    "placeholder": "https://github.com",
+    "add": "Əlavə et",
+    "empty": "Hələ link əlavə edilməyib.",
+    "quickAdd": "Sürətli əlavə:"
+  },
+  "audioDnd": {
+    "audioTitle": "Səs çıxışı cihazı",
+    "audioSubtitle": "Profil aktivləşəndə əsas səs çıxışı bu cihaza keçəcək.",
+    "noChange": "Dəyişmə (mövcud cihaz qalsın)",
+    "defaultTag": "Əsas",
+    "refreshDevices": "Yenilə",
+    "volumeTitle": "Səs səviyyəsi",
+    "volumeEnable": "Profil açıldıqda səs faizini tənzimlə",
+    "dndTitle": "Narahat etmə (Focus Assist)",
+    "dndSubtitle": "Windows bildirişlərini avtomatik idarə et.",
+    "dndUnchanged": "Dəyişmə",
+    "dndEnable": "Aktiv et (Səssiz)",
+    "dndDisable": "Söndür"
+  },
+  "shortcut": {
+    "title": "Qlobal klaviatura qısayolu",
+    "subtitle": "Tətbiq arxa planda (Tray-də) olsa belə bu qısayol profili anında aktiv edir.",
+    "record": "Qısayol təyin et (düymələri basın)",
+    "recording": "Düymə kombinasiyasını basın... (məs: Ctrl+Alt+1)",
+    "clear": "Təmizlə",
+    "none": "Təyin edilməyib",
+    "hint": "Ən azı bir modifikator düymə (Ctrl, Alt və ya Shift) + hərf/rəqəm istifadə edin."
+  },
+  "runningModal": {
+    "title": "Hazırda açıq olan proqramlar",
+    "searchPlaceholder": "Proqram axtar...",
+    "empty": "Uyğun açıq proqram tapılmadı.",
+    "close": "Bağla",
+    "add": "Əlavə et",
+    "added": "Əlavə edildi"
+  },
+  "toast": {
+    "modeActive": "{name} rejimi aktivdir",
+    "appsLaunched": "{count} proqram açıldı",
+    "appsSkipped": "{count} artıq açıq idi",
+    "appsClosed": "{count} proqram bağlandı",
+    "urlsOpened": "{count} link açıldı",
+    "audioSwitched": "səs {device} cihazına keçdi",
+    "volumeSet": "səs {volume}%",
+    "dndEnabled": "Narahat etmə aktivdir",
+    "dndDisabled": "Narahat etmə söndürüldü",
+    "noActions": "Heç bir dəyişiklik tələb olunmadı.",
+    "warningsTitle": "Xəbərdarlıqlar:",
+    "errorTitle": "Xəta baş verdi"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "app": {
+    "title": "SwitchMode",
+    "subtitle": "Workspace Switcher",
+    "newProfile": "New profile",
+    "active": "Active",
+    "activate": "Activate Profile",
+    "activating": "Activating...",
+    "saved": "Saved",
+    "deleteProfile": "Delete profile",
+    "confirmDelete": "Are you sure you want to delete this profile?",
+    "defaultNewProfileName": "New Mode",
+    "darkTheme": "Dark theme",
+    "lightTheme": "Light theme",
+    "trayHint": "Minimizes to System Tray on close",
+    "quickActivate": "1-click activate",
+    "emptyTitle": "No profiles yet",
+    "emptySubtitle": "Create your first custom workspace profile for work, gaming, or study.",
+    "createFirstProfile": "Create first profile"
+  },
+  "tabs": {
+    "launch": "Launch Apps",
+    "close": "Close Apps",
+    "urls": "URLs",
+    "audioDnd": "Audio & DND",
+    "shortcut": "Shortcut"
+  },
+  "launch": {
+    "title": "Applications to launch",
+    "subtitle": "Selected executables will be launched in parallel when this profile activates.",
+    "pickFile": "Browse .exe",
+    "pickRunning": "Pick from running apps",
+    "empty": "No applications added yet.",
+    "skipIfRunning": "Skip if already running",
+    "remove": "Remove"
+  },
+  "close": {
+    "title": "Applications to close",
+    "subtitle": "Sends a graceful WM_CLOSE first. Critical Windows processes are strictly protected.",
+    "placeholder": "Process name (e.g. discord.exe, steam.exe)",
+    "add": "Add",
+    "pickRunning": "Pick from running apps",
+    "empty": "No processes scheduled to close.",
+    "forceClose": "Force close if unresponsive",
+    "safelistNotice": "Protected system processes (explorer.exe, svchost.exe, dwm.exe, etc.) are never closed."
+  },
+  "urls": {
+    "title": "Browser URLs",
+    "subtitle": "These links will open as new tabs in your default browser on activation.",
+    "placeholder": "https://github.com",
+    "add": "Add",
+    "empty": "No URLs added yet.",
+    "quickAdd": "Quick add:"
+  },
+  "audioDnd": {
+    "audioTitle": "Audio output device",
+    "audioSubtitle": "Switches Windows default playback device when this profile activates.",
+    "noChange": "Unchanged (keep current device)",
+    "defaultTag": "Default",
+    "refreshDevices": "Refresh",
+    "volumeTitle": "Master volume",
+    "volumeEnable": "Set master volume level on activation",
+    "dndTitle": "Do Not Disturb (Focus Assist)",
+    "dndSubtitle": "Automatically manage Windows notifications.",
+    "dndUnchanged": "Unchanged",
+    "dndEnable": "Enable (Quiet)",
+    "dndDisable": "Disable"
+  },
+  "shortcut": {
+    "title": "Global keyboard shortcut",
+    "subtitle": "Instantly activates this profile even when SwitchMode is minimized to System Tray.",
+    "record": "Set shortcut (press keys)",
+    "recording": "Press key combination... (e.g. Ctrl+Alt+1)",
+    "clear": "Clear",
+    "none": "Not assigned",
+    "hint": "Use at least one modifier key (Ctrl, Alt, or Shift) plus a letter or number."
+  },
+  "runningModal": {
+    "title": "Currently running applications",
+    "searchPlaceholder": "Search running apps...",
+    "empty": "No matching running applications found.",
+    "close": "Close",
+    "add": "Add",
+    "added": "Added"
+  },
+  "toast": {
+    "modeActive": "{name} mode is active",
+    "appsLaunched": "{count} app(s) launched",
+    "appsSkipped": "{count} already running",
+    "appsClosed": "{count} app(s) closed",
+    "urlsOpened": "{count} URL(s) opened",
+    "audioSwitched": "audio switched to {device}",
+    "volumeSet": "volume {volume}%",
+    "dndEnabled": "Do Not Disturb enabled",
+    "dndDisabled": "Do Not Disturb disabled",
+    "noActions": "No changes were required.",
+    "warningsTitle": "Warnings:",
+    "errorTitle": "Error"
+  }
+}
