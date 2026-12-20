@@ -263,8 +263,10 @@ fn close_target_apps(profile: &Profile, warnings: &mut Vec<String>) -> Vec<Strin
     closed_names
 }
 
-/// Launches profile executables in parallel (non-blocking) and optionally skips already running apps.
+/// Launches profile executables and shortcuts (.exe, .lnk, .bat, .cmd) in parallel (non-blocking)
+/// and optionally skips already running apps.
 fn launch_target_apps(
+    app: &AppHandle,
     profile: &Profile,
     warnings: &mut Vec<String>,
 ) -> (Vec<String>, Vec<String>) {
@@ -293,7 +295,7 @@ fn launch_target_apps(
     let mut launched = Vec::new();
     let mut skipped = Vec::new();
 
-    // Command::spawn() is non-blocking; we launch all apps concurrently without waiting for exit.
+    // Launch all apps concurrently without blocking.
     for item in &profile.launch_apps {
         let exe_path = Path::new(&item.path);
         if !exe_path.exists() {
@@ -304,6 +306,12 @@ fn launch_target_apps(
             continue;
         }
 
+        let ext = exe_path
+            .extension()
+            .and_then(|e| e.to_str())
+            .map(|e| e.to_lowercase())
+            .unwrap_or_default();
+
         if item.skip_if_running {
             let path_lower = item.path.to_lowercase();
             let file_name_norm = exe_path
@@ -311,13 +319,29 @@ fn launch_target_apps(
                 .and_then(|n| n.to_str())
                 .map(normalize_process_name)
                 .unwrap_or_default();
+            let stem_norm = exe_path
+                .file_stem()
+                .and_then(|n| n.to_str())
+                .map(normalize_process_name)
+                .unwrap_or_default();
 
             if running_paths.contains(&path_lower)
                 || (!file_name_norm.is_empty() && running_names.contains(&file_name_norm))
+                || (ext == "lnk" && !stem_norm.is_empty() && running_names.contains(&stem_norm))
             {
                 skipped.push(item.name.clone());
                 continue;
             }
+        }
+
+        // Windows shortcuts (.lnk), scripts (.bat/.cmd), or non-exe files must be launched
+        // via ShellExecute (opener::open_path) instead of CreateProcess (Command::spawn).
+        if ext != "exe" {
+            match app.opener().open_path(&item.path, None::<&str>) {
+                Ok(()) => launched.push(item.name.clone()),
+                Err(err) => warnings.push(format!("Failed to launch '{}': {err}", item.name)),
+            }
+            continue;
         }
 
         let mut cmd = Command::new(exe_path);
@@ -332,7 +356,20 @@ fn launch_target_apps(
 
         match cmd.spawn() {
             Ok(_) => launched.push(item.name.clone()),
-            Err(err) => warnings.push(format!("Failed to launch '{}': {err}", item.name)),
+            Err(err) => {
+                // Fallback to ShellExecute on os error 193 (non-Win32) or 740 (elevation required)
+                let code = err.raw_os_error();
+                if matches!(code, Some(193) | Some(740)) {
+                    match app.opener().open_path(&item.path, None::<&str>) {
+                        Ok(()) => launched.push(item.name.clone()),
+                        Err(open_err) => {
+                            warnings.push(format!("Failed to launch '{}': {open_err}", item.name))
+                        }
+                    }
+                } else {
+                    warnings.push(format!("Failed to launch '{}': {err}", item.name));
+                }
+            }
         }
     }
 
@@ -347,7 +384,7 @@ pub fn execute_profile(app: &AppHandle, profile: &Profile) -> SwitchResult {
     let apps_closed = close_target_apps(profile, &mut warnings);
 
     // 2. Launch target apps in parallel (non-blocking)
-    let (apps_launched, apps_skipped) = launch_target_apps(profile, &mut warnings);
+    let (apps_launched, apps_skipped) = launch_target_apps(app, profile, &mut warnings);
 
     // 3. Open URLs in default browser
     let mut urls_opened: usize = 0;
