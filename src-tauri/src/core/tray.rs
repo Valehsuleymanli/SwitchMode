@@ -1,13 +1,17 @@
 use crate::commands::{activate_profile_internal, AppState};
 use crate::core::profile_manager::AppConfig;
+use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::{AppHandle, Manager, Wry};
+use tauri::{AppHandle, Manager, WebviewWindowBuilder, Wry};
 
 pub const TRAY_ID: &str = "switchmode-tray";
 const PROFILE_MENU_PREFIX: &str = "profile:";
 const MENU_SHOW_ID: &str = "tray_show";
 const MENU_QUIT_ID: &str = "tray_quit";
+
+/// Flag indicating an intentional quit from the System Tray menu.
+pub static EXPLICIT_QUIT: AtomicBool = AtomicBool::new(false);
 
 pub fn build_tray_menu(app: &AppHandle, config: &AppConfig) -> Result<Menu<Wry>, String> {
     let menu = Menu::new(app).map_err(|e| format!("Failed to create tray menu: {e}"))?;
@@ -70,8 +74,33 @@ pub fn show_main_window(app: &AppHandle) {
         let _ = window.unminimize();
         let _ = window.show();
         let _ = window.set_focus();
+        return;
+    }
+
+    // Window was destroyed on tray minimize to free WebView2 RAM (~55 MB); recreate it on demand.
+    if let Some(win_cfg) = app.config().app.windows.first() {
+        if let Ok(builder) = WebviewWindowBuilder::from_config(app, win_cfg) {
+            if let Ok(window) = builder.build() {
+                let _ = window.show();
+                let _ = window.set_focus();
+            }
+        }
     }
 }
+
+/// Trims unused memory pages from the Rust host process when idling in the System Tray.
+#[cfg(windows)]
+pub fn trim_process_memory() {
+    use windows::Win32::System::ProcessStatus::K32EmptyWorkingSet;
+    use windows::Win32::System::Threading::GetCurrentProcess;
+
+    unsafe {
+        let _ = K32EmptyWorkingSet(GetCurrentProcess());
+    }
+}
+
+#[cfg(not(windows))]
+pub fn trim_process_memory() {}
 
 pub fn refresh_tray_menu(app: &AppHandle, config: &AppConfig) -> Result<(), String> {
     if let Some(tray) = app.tray_by_id(TRAY_ID) {
@@ -94,6 +123,7 @@ pub fn setup_tray(app: &AppHandle, config: &AppConfig) -> Result<(), String> {
             if id == MENU_SHOW_ID {
                 show_main_window(app_handle);
             } else if id == MENU_QUIT_ID {
+                EXPLICIT_QUIT.store(true, Ordering::SeqCst);
                 app_handle.exit(0);
             } else if let Some(profile_id) = id.strip_prefix(PROFILE_MENU_PREFIX) {
                 let handle = app_handle.clone();
